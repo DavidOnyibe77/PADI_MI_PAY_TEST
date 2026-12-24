@@ -35,8 +35,8 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     /* Flake count scales with screen size and is capped for older phones. */
-    var target = Math.round(width / (dense ? 11 : 17));
-    target = Math.max(28, Math.min(target, dense ? 110 : 80));
+    var target = Math.round(width / (dense ? 6 : 8));
+    target = Math.max(70, Math.min(target, dense ? 200 : 160));
     if (reduceMotion) target = Math.round(target / 2);
 
     while (flakes.length < target) flakes.push(makeFlake(true));
@@ -45,15 +45,15 @@
 
   function makeFlake(randomY) {
     /* depth: 0 = far (small, slow, faint), 1 = near (bigger, faster, brighter) */
-    var depth = Math.random();
+    var depth = Math.pow(Math.random(), 2.2);
     return {
       x: Math.random() * width,
       y: randomY ? Math.random() * height : -10,
-      r: 0.8 + depth * 2.6,
-      speed: 18 + depth * 46,
-      drift: 6 + Math.random() * 14,
+      r: (width < 700 ? 1.2 : 0.7) + depth * 3.4,
+      speed: (width < 700 ? 28 : 14) + depth * 52,
+      drift: 5 + Math.random() * 14,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.25 + depth * 0.55
+      alpha: 0.3 + (1 - depth) * 0.25 + depth * 0.2
     };
   }
 
@@ -79,10 +79,12 @@
       if (f.x < -10) f.x = width + 10;
       if (f.x > width + 10) f.x = -10;
 
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(255, 252, 244, " + f.alpha.toFixed(2) + ")";
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+      f.x += Math.sin(now / 5200) * f.r * 3 * dt * (reduceMotion ? 0 : 1);
+      var glow = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
+      glow.addColorStop(0, "rgba(255,252,244," + f.alpha.toFixed(2) + ")");
+      glow.addColorStop(1, "rgba(255,252,244,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(f.x - f.r * 1.6, f.y - f.r * 1.6, f.r * 3.2, f.r * 3.2);
     }
 
     if (!reduceMotion) requestAnimationFrame(draw);

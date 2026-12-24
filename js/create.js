@@ -129,7 +129,6 @@
   function viewCategory() {
     var tiles = DATA.categories.map(function (c) {
       return '<button type="button" class="cat-tile" data-key="' + c.key + '" style="--tile-bg:' + Slides.gradient(c) + '">' +
-        '<span class="cat-emoji" aria-hidden="true">' + c.emoji + '</span>' +
         '<span class="cat-label">' + esc(c.label) + '</span>' +
         '<span class="cat-line">' + esc(c.tagline) + '</span>' +
       '</button>';
@@ -408,6 +407,7 @@
       '<label class="field"><span>Your email</span>' +
         '<input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(state.email) + '"></label>' +
       '<p class="error" id="pay-error" hidden></p>' +
+      '<p>Please check your words before paying. <a href="refund.html" target="_blank" rel="noopener">Read our refund policy</a>.</p>' +
       '<div class="actions"><button type="button" class="btn btn-red btn-wide" id="go">' + (CONFIG.DEMO_MODE ? "Pretend to pay " : "Pay ") + esc(CONFIG.priceLabel) + '</button></div>';
 
     bindBack();
@@ -460,7 +460,7 @@
 
   function viewDone() {
     var c = card();
-    var shareText = "Hi " + c.to + " \uD83C\uDF84 " + c.from + " made something for you this Christmas. Open it here: " + state.link;
+    var shareText = "Hi " + c.to + ". " + c.from + " made something for you this Christmas. Open it here: " + state.link;
 
     stage.innerHTML =
       '<p class="script done-script">Done.</p>' +

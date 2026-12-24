@@ -63,7 +63,7 @@
   var MUSIC_URL = "";
 
   // <<< Email shown in the footer so people can report a card
-  var REPORT_EMAIL = "PASTE_YOUR_SUPPORT_EMAIL_HERE";
+  var REPORT_EMAIL = "unibitesdevs@gmail.com";
 
 
   /* ---------------------------------------------------------------

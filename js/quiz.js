@@ -83,7 +83,7 @@
     replayAnimation();
 
     var quizLink = new URL("quiz.html", window.location.href).href;
-    var shareText = "I'm " + r.title + " \uD83C\uDF84 What's your Christmas personality? " + quizLink;
+    var shareText = "I'm " + r.title + ". What's your Christmas personality? " + quizLink;
 
     stage.innerHTML =
       '<div class="result-card" style="--result-bg:' + gradient(r.theme) + '">' +

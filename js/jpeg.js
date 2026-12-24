@@ -28,12 +28,7 @@
 
   function loadFonts() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var wanted = [
-      '100px "Pinyon Script"',
-      '600 48px "Fraunces"',
-      'italic 400 48px "Fraunces"',
-      '600 48px "Caveat"'
-    ];
+    var wanted = ['100px "Pinyon Script"', '600 48px "Cormorant Garamond"', 'italic 500 48px "Cormorant Garamond"'];
     return Promise.all(wanted.map(function (f) { return document.fonts.load(f, "Merry Christmas Aa"); }))
       .catch(function () {});
   }
@@ -189,7 +184,7 @@
     var needed;
 
     do {
-      ctx.font = "600 " + size + "px Caveat, 'Segoe Print', cursive";
+      ctx.font = "600 " + size + "px 'Cormorant Garamond', serif";
       lineH = Math.round(size * 1.18);
       lines = wrap(ctx, message, inner);
       needed = lines.length * lineH + lineH * 2.1 + 70;
@@ -214,12 +209,12 @@
     ctx.textBaseline = "alphabetic";
 
     ctx.fillStyle = CRIMSON;
-    ctx.font = "600 " + Math.round(size * 1.08) + "px Caveat, 'Segoe Print', cursive";
+    ctx.font = "600 " + Math.round(size * 1.08) + "px 'Cormorant Garamond', serif";
     var ty = -h / 2 + 34 + lineH;
     ctx.fillText("Dear " + to + ",", -paperW / 2 + 50, ty);
 
     ctx.fillStyle = INK;
-    ctx.font = "600 " + size + "px Caveat, 'Segoe Print', cursive";
+    ctx.font = "600 " + size + "px 'Cormorant Garamond', serif";
     ty += lineH;
     lines.forEach(function (line) {
       ctx.fillText(line, -paperW / 2 + 50, ty);
@@ -239,7 +234,7 @@
       var size = 50;
       var lines;
       do {
-        ctx.font = "italic 400 " + size + "px Fraunces, Georgia, serif";
+        ctx.font = "italic 400 " + size + "px 'Cormorant Garamond', Georgia, serif";
         lines = wrap(ctx, items[i], W - 240);
         if (lines.length <= 3) break;
         size -= 4;
@@ -325,7 +320,7 @@
       /* bottom: who it is from */
       ctx.textAlign = "center";
       ctx.fillStyle = CREAM;
-      ctx.font = "italic 400 44px Fraunces, Georgia, serif";
+      ctx.font = "italic 400 44px 'Cormorant Garamond', Georgia, serif";
       ctx.fillText("with love from", W / 2, H - 250);
 
       var fromSize = fitLine(ctx, card.from, "'Pinyon Script', cursive", 130, W - 260);
@@ -334,7 +329,7 @@
       ctx.fillText(card.from, W / 2, H - 250 + fromSize * 0.9);
 
       ctx.fillStyle = "rgba(247,240,228,0.65)";
-      ctx.font = "400 30px Fraunces, Georgia, serif";
+      ctx.font = "400 30px 'Cormorant Garamond', Georgia, serif";
       ctx.fillText("Made with Padi Mi", W / 2, H - 92);
 
       return canvas.toDataURL("image/jpeg", 0.92);
@@ -362,14 +357,14 @@
       ctx.fillText("Padi Mi", W / 2, 170);
 
       ctx.fillStyle = CREAM;
-      ctx.font = "italic 400 52px Fraunces, Georgia, serif";
+      ctx.font = "italic 400 52px 'Cormorant Garamond', Georgia, serif";
       ctx.fillText("My Christmas personality is", W / 2, 400);
 
       /* title, wrapped over up to three lines */
       var tSize = 130;
       var tLines;
       do {
-        ctx.font = "600 " + tSize + "px Fraunces, Georgia, serif";
+        ctx.font = "600 " + tSize + "px 'Cormorant Garamond', Georgia, serif";
         tLines = wrap(ctx, result.title, W - 220);
         if (tLines.length <= 3) break;
         tSize -= 6;
@@ -384,7 +379,7 @@
 
       /* description in handwriting */
       ctx.fillStyle = CREAM;
-      ctx.font = "600 56px Caveat, 'Segoe Print', cursive";
+      ctx.font = "600 56px 'Cormorant Garamond', serif";
       var dLines = wrap(ctx, result.text, W - 260);
       y += 50;
       dLines.forEach(function (line) {
@@ -394,7 +389,7 @@
 
       /* three traits */
       y += 40;
-      ctx.font = "italic 400 44px Fraunces, Georgia, serif";
+      ctx.font = "italic 400 44px 'Cormorant Garamond', Georgia, serif";
       result.traits.forEach(function (trait) {
         ctx.fillStyle = GOLD;
         ctx.fillRect(W / 2 - 5, y - 40, 10, 10);
@@ -408,7 +403,7 @@
       ctx.fillText("What's yours?", W / 2, H - 170);
 
       ctx.fillStyle = "rgba(247,240,228,0.65)";
-      ctx.font = "400 30px Fraunces, Georgia, serif";
+      ctx.font = "400 30px 'Cormorant Garamond', Georgia, serif";
       ctx.fillText("Take the Padi Mi Christmas quiz", W / 2, H - 92);
 
       return canvas.toDataURL("image/jpeg", 0.92);

@@ -33,14 +33,42 @@
     });
   }
 
+  var icons = [
+    "M3 6h18v12H3zM3 7l9 7 9-7",
+    "M6 10h10v5a5 5 0 0 1-10 0zM16 11h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3",
+    "M12 3a9 9 0 1 0 .1 0M12 8a4 4 0 1 0 .1 0",
+    "M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5",
+    "M12 12c-7 0-7-7 0 0 0-7 7-7 0 0 7 0 7 7 0 0 0 7-7 7 0 0M12 14v7",
+    "M4 20h16M6 16l10-11 3 3-10 9H6z",
+    "M12 3l2.5 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z",
+    "M9 21V11h6v10zM12 3c3 3 2 5 0 5s-3-2 0-5"
+  ];
+
   tiles.innerHTML = DATA.categories.map(function (c, i) {
-    var tilt = [-0.7, 0.5, -0.3, 0.8][i % 4];
-    return '<a class="tile" href="create.html#' + c.key + '" style="--tile-bg:' + gradient(c.theme) + ';--tilt:' + tilt + 'deg">' +
-      '<span class="tile-emoji" aria-hidden="true">' + c.emoji + '</span>' +
-      '<span class="tile-label">' + esc(c.label) + '</span>' +
-      '<span class="tile-line">' + esc(c.tagline) + '</span>' +
+    return '<a class="keep" href="create.html#' + c.key + '">' +
+      '<span class="keep-top">No. 0' + (i + 1) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + icons[i % icons.length] + '"/></svg></span>' +
+      '<span class="keep-name">' + esc(c.label) + '</span>' +
+      '<span class="keep-line">' + esc(c.tagline) + '</span>' +
+      '<span class="keep-go">Open questions <span aria-hidden="true">\u2192</span></span>' +
     '</a>';
   }).join("");
+
+  /* ---------- card motion ---------- */
+  var cards = tiles.querySelectorAll(".keep");
+  cards.forEach(function (card) {
+    function off() { card.classList.remove("pressed"); }
+    card.addEventListener("touchstart", function () { card.classList.add("pressed"); }, { passive: true });
+    ["touchend", "touchcancel", "touchmove"].forEach(function (t) { card.addEventListener(t, off, { passive: true }); });
+  });
+  if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+        seen.unobserve(e.target);
+        setTimeout(function () { e.target.classList.remove("waiting"); }, Math.floor(i / 2) * 90);
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function (card) { card.classList.add("waiting"); seen.observe(card); });
+  }
 
   /* ---------- string lights along the top of the hero ---------- */
 
