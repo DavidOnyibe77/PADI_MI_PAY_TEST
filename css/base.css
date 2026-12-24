@@ -27,10 +27,10 @@
   --ink: #1d2a22;
   --ink-soft: #55635a;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-script: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
-  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-  --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Times New Roman", Times, serif;
+  --font-script: "Times New Roman", Times, serif;
+  --font-hand: "Times New Roman", Times, serif;
+  --font-ui: "Times New Roman", Times, serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: max(18px, env(safe-area-inset-left, 0px));

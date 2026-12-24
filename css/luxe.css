@@ -1,0 +1,61 @@
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-italic.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Lato';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/lato-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Lato';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/lato-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Lato';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/lato-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Lato';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/lato-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:'Pinyon Script';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/pinyon-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2113}
+@font-face{font-family:'Pinyon Script';font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/pinyon-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+
+:root{--font-display:'Cormorant Garamond',Georgia,serif;--font-script:'Pinyon Script',cursive;--font-hand:'Cormorant Garamond',Georgia,serif;--font-ui:Lato,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:0;font-weight:600}
+.hand{font-style:italic;font-weight:500}
+.btn{border-radius:2px;letter-spacing:.02em}
+.btn-cream{background:linear-gradient(#f6e7c1,#d9bb8a);box-shadow:0 10px 30px -14px #000}
+.btn-cream:hover:not([disabled]),.btn-cream:active:not([disabled]){box-shadow:0 14px 34px -14px #000}
+.btn-ghost{border:1px solid rgba(236,213,163,.6)}
+.tile{border-radius:3px;transform:none;border:1px solid rgba(236,213,163,.28)}
+.hero .site-nav,.site-nav{padding-top:max(82px,env(safe-area-inset-top,0px))}
+.hero{padding-top:176px}
+.hero-title{font-size:clamp(2.9rem,6vw,4.6rem);line-height:1.02}
+#water{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid,.lights{position:relative;z-index:1}
+.lights{position:absolute}
+.glass-fallback{display:none}
+#water{filter:blur(2.5px)}
+
+/* keepsake cards */
+.page-landing .people{background:#fcf8f1;color:#222a24;padding:56px 18px}
+.people-inner{max-width:1040px;margin:auto;text-align:left}
+.keep-head{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid #e9dfd0;padding-bottom:28px;margin-bottom:28px}
+.keep-edition{margin:0 0 10px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#962d31;display:flex;align-items:center;gap:8px}
+.keep-edition::before{content:"";width:22px;height:1px;background:currentColor}
+.people .keep-head h2{margin:0 0 12px;font-size:clamp(2.3rem,5vw,3.4rem);font-weight:500;line-height:1.02;max-width:9em;color:inherit;text-align:left}
+.people .people-lead{margin:0;max-width:32em;color:#555d57;text-align:left}
+.keep-art{width:190px;flex:none;background:#f4efe3;border-radius:6px;padding:8px}
+.people .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.keep{display:flex;flex-direction:column;background:#fff;border:1px solid #e6dccd;border-radius:6px;padding:14px;color:#222a24;text-decoration:none;min-height:200px}
+.keep:nth-child(n+5){background:#f7f2ea}
+.keep:active,.keep:hover{border-color:#962d31}
+.keep:focus-visible{outline:2px solid #962d31}
+.keep-top{display:flex;justify-content:space-between;font-size:.72rem;text-transform:uppercase;color:#962d31;margin-bottom:22px}
+.keep-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.keep:nth-child(even) svg{stroke:#4d7a60}
+.keep-name{font-family:var(--font-display);font-size:1.3rem;font-weight:600;line-height:1.1;margin-bottom:5px}
+.keep-line{font-size:.82rem;line-height:1.45;color:#555d57;margin-bottom:14px}
+.keep-go{margin-top:auto;border-top:1px solid #e9dfd0;padding-top:11px;display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:#962d31}
+.keep-foot{margin:30px 0 0;border-top:1px solid #e9dfd0;padding-top:18px;font-size:.85rem;color:#555d57}
+@media(max-width:600px){.keep-art{display:none}}
+@media(min-width:860px){.people .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+
+/* card motion: press feedback and one-time entrance */
+.keep{-webkit-tap-highlight-color:transparent;transition:scale .15s ease,border-color .15s ease,opacity .4s ease,translate .4s ease}
+.keep-go span{transition:translate .15s ease}
+.keep.pressed,.keep:active{scale:.965;border-color:#962d31}
+.keep.pressed .keep-go span,.keep:active .keep-go span,.keep:hover .keep-go span{translate:5px 0}
+.keep.waiting{opacity:0;translate:0 18px}
+@media(prefers-reduced-motion:reduce){.keep,.keep-go span{transition:none}.keep.pressed,.keep:active{scale:1}.keep .keep-go span{translate:none}}
