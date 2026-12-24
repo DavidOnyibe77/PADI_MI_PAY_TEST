@@ -1,0 +1,67 @@
+/* ==========================================================================
+   quiz.css — extra styles for the personality quiz (builds on create.css)
+   ========================================================================== */
+
+.quiz-q {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.8rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.quiz-options { display: grid; gap: 10px; }
+
+.quiz-option {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1.5px solid rgba(236, 213, 163, 0.35);
+  border-radius: 10px;
+  background: rgba(247, 240, 228, 0.07);
+  color: var(--cream);
+  text-align: left;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease;
+}
+
+.quiz-option:hover { border-color: var(--gold-bright); background: rgba(247, 240, 228, 0.13); transform: translateX(3px); }
+
+.quiz-intro-script { margin: 0; font-size: 3rem; color: var(--gold-bright); }
+
+/* the result card */
+
+.result-card {
+  position: relative;
+  padding: 34px 26px 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(236, 213, 163, 0.6);
+  background: var(--result-bg);
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  animation: result-in 0.8s var(--ease) both;
+}
+
+.result-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(236, 213, 163, 0.25);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.result-is { margin: 0; font-family: var(--font-display); font-style: italic; color: rgba(247, 240, 228, 0.85); }
+.result-title { margin: 6px 0 14px; font-family: var(--font-display); font-weight: 600; font-size: 2.3rem; line-height: 1.05; color: var(--gold-bright); text-wrap: balance; }
+.result-text { margin: 0 0 18px; font-family: var(--font-hand); font-size: 1.55rem; line-height: 1.2; font-weight: 600; }
+
+.result-traits { margin: 0; padding: 0; list-style: none; font-family: var(--font-display); font-style: italic; color: rgba(247, 240, 228, 0.9); }
+.result-traits li { padding: 6px 0; }
+.result-traits li + li { border-top: 1px solid rgba(236, 213, 163, 0.25); }

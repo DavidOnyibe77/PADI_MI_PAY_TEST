@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Christmas surprise is waiting for you | Padi Mi</title>
+
+  <!--
+    WHATSAPP / SOCIAL LINK PREVIEW
+    When someone shares a card link, WhatsApp reads these tags BEFORE anyone
+    opens the card. They are the same for every card on purpose, so nothing
+    about the card is spoiled.
+    WhatsApp does not run JavaScript, so these must stay written directly here.
+
+    <<< After you buy your domain, change the og:image address below to your
+        real one, e.g. https://padimi.com/assets/og-teaser.png
+        (a 1200 x 630 picture of the closed envelope, under 300 KB).
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Someone sent you a Christmas surprise">
+  <meta property="og:description" content="Tap to open your card.">
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a1a12">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/cardpage.css">
+</head>
+
+<body class="page-card" data-snow="dense">
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="card-wrap">
+    <div id="xp" class="card-frame" aria-live="polite"></div>
+
+    <!-- shown instead of the card when a link is wrong or the card is not paid yet -->
+    <div id="not-ready" class="not-ready" hidden>
+      <p class="script not-ready-title">Hmm.</p>
+      <h1 class="not-ready-line">This card isn't ready yet.</h1>
+      <p>If someone just sent you this link, give it a minute and try again. If it still doesn't open, ask them to send it again.</p>
+      <a class="btn btn-cream" href="index.html">Go to Padi Mi</a>
+    </div>
+
+    <p id="loading" class="loading">Opening your card</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/slides.js"></script>
+  <script src="js/card.js"></script>
+</body>
+</html>

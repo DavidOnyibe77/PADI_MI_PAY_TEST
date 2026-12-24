@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Padi Mi</title>
+  <meta name="description" content="Finish five sentences about someone you love and Padi Mi turns them into a Christmas card they tap through like a story.">
+  <meta name="theme-color" content="#0f241a">
+
+  <!-- <<< After you buy your domain, set the og:image address to your real one (see card.html) -->
+  <meta property="og:title" content="Padi Mi: send somebody something that means something">
+  <meta property="og:description" content="Finish five sentences about someone you love. They open an envelope and tap through your card.">
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-teaser.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body class="page-landing">
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <a class="wordmark" href="index.html">Padi Mi</a>
+    <nav class="nav-links">
+      <a class="nav-link" href="quiz.html">Christmas quiz</a>
+      <a class="btn btn-cream btn-small" href="create.html">Make a card</a>
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero">
+    <svg class="lights" id="lights" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+        <h1 class="display hero-title">Send somebody something that means something.</h1>
+
+        <p class="hero-sub">
+          Pick who it's for. Finish five sentences about them, in your own words.
+          Padi Mi turns them into a card they open like an envelope and tap through like a story.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-cream" href="create.html">Make a card</a>
+          <a class="btn btn-ghost" href="card.html#sample">See what they'll see</a>
+        </div>
+
+        <p class="hero-price"><span class="hand" id="price-line">&#8358;700</span> a card. Link and picture included.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-envelope">
+          <span class="art-flap"></span>
+          <span class="art-seal">P</span>
+        </div>
+
+        <div class="art-card">
+          <svg class="art-holly" viewBox="0 0 120 80"><g fill="none" stroke="#d9bb8a" stroke-width="1.4" stroke-linecap="round"><path d="M6 60 C30 58 50 44 70 22"/><path d="M42 50 c-6-14 2-26 16-30 c4 14-2 26-16 30z" fill="rgba(217,187,138,.16)"/><path d="M64 34 c-4-12 4-22 18-24 c2 12-4 22-18 24z" fill="rgba(217,187,138,.16)"/></g><circle cx="50" cy="52" r="4.5" fill="#b83c3c"/><circle cx="58" cy="57" r="4" fill="#b83c3c"/></svg>
+          <p class="art-small">A Christmas card for</p>
+          <p class="art-name script">Chioma</p>
+          <p class="art-q">You showed me what a true friend is when you</p>
+          <p class="art-a hand">showed up at my door without being asked.</p>
+          <p class="art-from">from Tola</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= HOW IT WORKS ================= -->
+
+  <section class="how">
+    <div class="how-inner">
+
+      <div class="how-intro">
+        <h2 class="display">No blank page to stare at.</h2>
+        <p>We write the start of every sentence. You finish it with something only you would know about them.</p>
+        <p class="how-note hand" aria-hidden="true">that's the whole trick</p>
+      </div>
+
+      <ol class="how-steps">
+        <li>
+          <h3>Pick who it's for</h3>
+          <p>Best friend, partner, Mum or Dad, someone you miss. Each one asks different questions.</p>
+        </li>
+        <li>
+          <h3>Finish the sentences</h3>
+          <p>"You always make me laugh when you&hellip;" You type the rest. Add a photo and a message if you like.</p>
+        </li>
+        <li>
+          <h3>Send the link on WhatsApp</h3>
+          <p>They get an envelope with their name on it. They tap the seal and your words appear, one slide at a time.</p>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+
+  <!-- ================= CATEGORIES ================= -->
+
+  <section class="people">
+    <div class="people-inner">
+      <h2 class="display">Who is your padi this Christmas?</h2>
+      <p class="people-lead">Eight kinds of people, eight sets of questions.</p>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+
+  <!-- ================= QUIZ ================= -->
+
+  <section class="quiz-band">
+    <div class="quiz-inner">
+      <p class="hand quiz-hand">Are you the Jollof General or the Last-Minute Legend?</p>
+      <p class="quiz-copy">Six quick questions. You get a Christmas personality you can post.</p>
+      <a class="btn btn-red" href="quiz.html">Take the quiz</a>
+    </div>
+  </section>
+
+
+  <footer class="site-foot">
+    <a class="wordmark" href="index.html">Padi Mi</a>
+    <p>Your photo is stored only to show your card, and deleted in January.</p>
+    <p id="foot-report" hidden>To report a card, email <span id="foot-email"></span>.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
