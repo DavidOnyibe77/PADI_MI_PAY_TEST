@@ -55,7 +55,7 @@
 
   // <<< Your live website address with no trailing slash, e.g. "https://padimi.com"
   //     Leave it empty ("") and the site uses whatever address it is opened on.
-  var SITE_URL = "";
+  var SITE_URL = "https://padimipaytest.vercel.app";
 
   // <<< Optional background music for the card. Put a royalty-free MP3 (licence must
   //     allow commercial use) in the assets folder and write its path here,
