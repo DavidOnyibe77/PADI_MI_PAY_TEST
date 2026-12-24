@@ -37,7 +37,7 @@
      --------------------------------------------------------------- */
 
   // <<< PASTE YOUR PAYSTACK PUBLIC KEY HERE
-  var PAYSTACK_PUBLIC_KEY = "pk_test_85e8a590f31efdde2e9da35ed06548cfbf4e0667";
+  var PAYSTACK_PUBLIC_KEY = "pk_live_6f11a4a69287d4e7ec976c1b4990c8db6ee0d5e5";
 
 
   /* ---------------------------------------------------------------
