@@ -60,7 +60,7 @@
   // <<< Optional background music for the card. Put a royalty-free MP3 (licence must
   //     allow commercial use) in the assets folder and write its path here,
   //     e.g. "assets/christmas-loop.mp3". Leave empty for no music.
-  var MUSIC_URL = "assets/christmas-loop.mp3"";
+  var MUSIC_URL = "assets/christmas-loop.mp3";
 
   // <<< Email shown in the footer so people can report a card
   var REPORT_EMAIL = "unibitesdevs@gmail.com";
