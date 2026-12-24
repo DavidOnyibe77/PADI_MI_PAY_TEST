@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Padi Mi admin</title>
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    main{max-width:640px;margin:auto;padding:20px;position:relative}
+    input,button{width:100%;min-height:48px;margin-top:10px;padding:10px;border-radius:10px;font:inherit}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+    .box{border:1px solid rgba(236,213,163,.35);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}
+    .box b{display:block;font-size:1.3rem}
+  </style>
+  <link rel="stylesheet" href="css/luxe.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <h1>Sales</h1>
+    <form id="login">
+      <input type="password" id="pass" placeholder="Admin password" autocomplete="current-password" required>
+      <button>Open dashboard</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <div class="stats" id="stats"></div>
+    <div id="list"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

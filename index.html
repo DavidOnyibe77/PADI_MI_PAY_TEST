@@ -12,14 +12,12 @@
   <meta property="og:description" content="Finish five sentences about someone you love. They open an envelope and tap through your card.">
   <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-teaser.png">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/luxe.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 
 <body class="page-landing">
@@ -40,6 +38,10 @@
   <section class="hero">
     <svg class="lights" id="lights" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"></svg>
 
+    <canvas id="water" aria-hidden="true"></canvas>
+    <div class="glass-fallback" aria-hidden="true"></div>
+    <canvas id="glass" aria-hidden="true"></canvas>
+
     <div class="hero-grid">
 
       <div class="hero-copy">
@@ -56,6 +58,7 @@
         </div>
 
         <p class="hero-price"><span class="hand" id="price-line">&#8358;700</span> a card. Link and picture included.</p>
+        <button type="button" id="motion-btn" hidden>Enable motion</button>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -112,9 +115,21 @@
 
   <section class="people">
     <div class="people-inner">
-      <h2 class="display">Who is your padi this Christmas?</h2>
-      <p class="people-lead">Eight kinds of people, eight sets of questions.</p>
+      <div class="keep-head">
+        <div>
+          <p class="keep-edition">Holiday keepsake edition</p>
+          <h2 class="display">Who is your padi this Christmas?</h2>
+          <p class="people-lead">Eight kinds of people, eight sets of questions. Choose the person you are writing to and open their keepsake card.</p>
+        </div>
+        <svg class="keep-art" viewBox="0 0 120 90" aria-hidden="true">
+          <g stroke="#4d6b55" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M55 48L36 10M41 20l-10-1M41 20l3-10M48 33l-12-1M48 33l4-11M64 48L72 14"/></g>
+          <path fill="#3f6149" d="M71 30c4-12 14-14 22-12-4 10-12 15-22 12zM68 20c-6-8-3-15 2-18 6 6 5 13-2 18z"/>
+          <g fill="#962d31"><circle cx="70" cy="34" r="3.500"/><circle cx="76" cy="37" r="3"/><circle cx="66" cy="39" r="3"/></g>
+          <path fill="#fffdf8" stroke="#cbbd9c" d="M30 42h60v44H30z"/><path fill="none" stroke="#cbbd9c" d="M30 42l30 24 30-24M30 86l22-26M90 86L68 60"/><circle cx="60" cy="66" r="7" fill="#962d31"/>
+        </svg>
+      </div>
       <div class="tiles" id="tiles"></div>
+      <p class="keep-foot">Select a keepsake card above to begin your questions.</p>
     </div>
   </section>
 
@@ -134,11 +149,14 @@
     <a class="wordmark" href="index.html">Padi Mi</a>
     <p>Your photo is stored only to show your card, and deleted in January.</p>
     <p id="foot-report" hidden>To report a card, email <span id="foot-email"></span>.</p>
+    <p><a href="refund.html">Refund policy</a></p>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/content.js"></script>
   <script src="js/snow.js"></script>
   <script src="js/landing.js"></script>
+  <script type="module" src="js/glass.js"></script>
+  <script src="js/water.js"></script>
 </body>
 </html>
