@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/card.css">
   <link rel="stylesheet" href="css/create.css">
   <link rel="stylesheet" href="css/luxe.css">
+  <link rel="stylesheet" href="css/create-luxe.css">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
@@ -19,9 +20,15 @@
 
   <canvas id="snow" aria-hidden="true"></canvas>
 
+  <svg class="lights" id="lights" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+
   <header class="create-head">
     <a class="wordmark" href="index.html">Padi Mi</a>
     <span class="demo-pill" id="demo-pill" hidden>Demo mode: no real payment</span>
+    <nav class="nav-links">
+      <a class="nav-link" href="quiz.html">Christmas quiz</a>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
   </header>
 
   <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -45,6 +52,7 @@
   <script src="js/config.js"></script>
   <script src="js/content.js"></script>
   <script src="js/snow.js"></script>
+  <script src="js/lights.js"></script>
   <script src="js/store.js"></script>
   <script src="js/slides.js"></script>
   <script src="js/jpeg.js"></script>
