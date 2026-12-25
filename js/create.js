@@ -126,11 +126,25 @@
 
   /* ---------- 1. who is it for ---------- */
 
+  /* Little line icons for the 8 cards (same ones as the home page). */
+  var CAT_ICONS = [
+    "M3 6h18v12H3zM3 7l9 7 9-7",
+    "M6 10h10v5a5 5 0 0 1-10 0zM16 11h2a2 2 0 0 1 0 5h-2M9 3v3M13 3v3",
+    "M12 3a9 9 0 1 0 .1 0M12 8a4 4 0 1 0 .1 0",
+    "M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5",
+    "M12 12c-7 0-7-7 0 0 0-7 7-7 0 0 7 0 7 7 0 0 0 7-7 7 0 0M12 14v7",
+    "M4 20h16M6 16l10-11 3 3-10 9H6z",
+    "M12 3l2.5 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z",
+    "M9 21V11h6v10zM12 3c3 3 2 5 0 5s-3-2 0-5"
+  ];
+
   function viewCategory() {
-    var tiles = DATA.categories.map(function (c) {
-      return '<button type="button" class="cat-tile" data-key="' + c.key + '" style="--tile-bg:' + Slides.gradient(c) + '">' +
-        '<span class="cat-label">' + esc(c.label) + '</span>' +
-        '<span class="cat-line">' + esc(c.tagline) + '</span>' +
+    var tiles = DATA.categories.map(function (c, i) {
+      return '<button type="button" class="keep" data-key="' + c.key + '">' +
+        '<span class="keep-top">No. 0' + (i + 1) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + CAT_ICONS[i % CAT_ICONS.length] + '"/></svg></span>' +
+        '<span class="keep-name">' + esc(c.label) + '</span>' +
+        '<span class="keep-line">' + esc(c.tagline) + '</span>' +
+        '<span class="keep-go">Open questions <span aria-hidden="true">\u2192</span></span>' +
       '</button>';
     }).join("");
 
@@ -138,9 +152,9 @@
       '<div id="recover" class="recover" hidden></div>' +
       '<h1 class="step-title">Who is this card for?</h1>' +
       '<p class="step-lead">Pick one. Every choice has its own questions, written for that kind of person.</p>' +
-      '<div class="cat-grid">' + tiles + '</div>';
+      '<div class="keep-grid">' + tiles + '</div>';
 
-    stage.querySelectorAll(".cat-tile").forEach(function (btn) {
+    stage.querySelectorAll(".keep").forEach(function (btn) {
       btn.addEventListener("click", function () { chooseCategory(btn.getAttribute("data-key")); });
     });
 
